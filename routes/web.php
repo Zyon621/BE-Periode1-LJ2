@@ -28,4 +28,5 @@ Route::get('/klant', function () {
     return view('roles.klant');
 })->middleware(['auth', 'verified', 'role:klant'])->name('klant.dashboard');
 
+require __DIR__.'/leveranciers.php';
 require __DIR__.'/auth.php';
