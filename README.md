@@ -2,20 +2,21 @@
 
 Webapplicatie voor het magazijn van Jamin, gebouwd met Laravel (MVC), OOP, PDO en stored procedures.
 
-## User stories
+## User story
 
-1. **Overzicht leveranciers** - overzicht van de leveranciers met het aantal verschillende producten en de door hen geleverde producten (wireframe-01, 02 en 03).
-2. **Toevoegen producten** - een nieuwe zending van een product toevoegen aan het aantal in het magazijn (wireframe-02 en 04).
+1. **Wijzigen leverancier** - als manager leveranciergegevens wijzigen (wireframe-01 t/m 04). Scenario_01: wijzigen lukt (Astra Sweets). Scenario_02: wijzigen mislukt met technische storing (De Bron). Het overzicht gebruikt server-side pagination met maximaal 4 records.
 
 ## Opbouw
 
 | Laag | Bestanden |
 | --- | --- |
-| Model (PDO + stored procedures) | `app/Models/DatabaseModel.php`, `LeverancierModel.php`, `LeveringModel.php` |
-| Controller | `app/Http/Controllers/LeverancierController.php`, `LeveringController.php` |
-| View | `resources/views/leveranciers`, `resources/views/leveringen` |
+| Model (PDO + stored procedures) | `app/Models/DatabaseModel.php`, `LeverancierModel.php` |
+| Controller | `app/Http/Controllers/LeverancierController.php` |
+| View | `resources/views/leveranciers` |
+| Pagination-berekening | `app/Support/Paginering.php` |
 | Create-script | `database/migrations/jamin-createscript-Zyon.sql` |
-| Stored procedures | `database/migrations/2026_10_28_*` |
+| Stored procedures | `database/migrations/2026_11_04_100000_*` |
+| Documenten | `docs/` |
 
 ## Installeren
 
@@ -28,7 +29,7 @@ php artisan migrate:fresh --seed
 php artisan serve
 ```
 
-Inloggen als magazijnmedewerker: `magazijn@test.com` / `password`.
+Inloggen als manager: `manager@test.com` / `password`.
 
 ## Tests
 
